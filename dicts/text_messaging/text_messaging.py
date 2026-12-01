@@ -13,18 +13,4 @@ T9_KEYPAD = {
 
 
 def text_messaging(message: str) -> str:
-    result = ''
-
-    for i in message.upper():
-        result = " "
-        if i in T9_KEYPAD:
-            result += T9_KEYPAD[i]
-    return result
-
-if __name__ == "__main__":
-    print(text_messaging("HI"))  # "44444"
-    print(text_messaging("HELLO"))  # "4433555555666"
-    print(text_messaging("HI THERE"))  # "4444408443377733"
-    print(text_messaging("HI!"))  # "444441111"
-    print(text_messaging("A"))  # "2"
-    print(text_messaging(""))  # ""
+    return "".join(T9_KEYPAD.get(ch.upper(), "") for ch in message)
