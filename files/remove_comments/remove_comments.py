@@ -1,0 +1,24 @@
+def remove_comments(input_path: str, output_path: str) -> int:
+    removed_count = 0
+
+    with open(input_path, "r") as infile:
+        lines = infile.readlines()
+
+    with open(output_path, "w") as outfile:
+        for line in lines:
+            if line.lstrip().startswith("#"):
+                removed_count += 1
+            else:
+                outfile.write(line)
+
+    return removed_count
+if __name__ == "__main__":
+    with open("code.py", "w") as f:
+        f.write("# This is a comment\n")
+        f.write("x = 1\n")
+        f.write("  # Indented comment\n")
+        f.write("y = 2  # inline comment stays\n")
+    removed = remove_comments("code.py", "clean_code.py")
+    print(f"Removed {removed} comment lines")
+    with open("clean_code.py", "r") as f:
+        print(f.read())
